@@ -18,9 +18,9 @@
 """Shared event management helpers for generated WebDriver BiDi modules.
 
 ``EventConfig``, ``_EventWrapper``, and ``_EventManager`` are emitted
-identically into every generated module that exposes events.  Rather than
-duplicating ~160 lines of code across all of those modules, they are defined
-once here and imported by the generated files.
+identically into every generated module that exposes events. Rather than
+duplicating this logic across those modules, they are defined once here and
+copied into generated outputs by Bazel.
 """
 
 from __future__ import annotations
