@@ -57,6 +57,7 @@ java_library(
         artifact("com.google.guava:guava"),
         artifact("dev.failsafe:failsafe"),
         artifact("org.assertj:assertj-core"),
+        artifact("org.jspecify:jspecify"),
     ],
 )
 
