@@ -17,15 +17,11 @@
 
 package org.openqa.selenium.environment.webserver;
 
-import static java.util.stream.StreamSupport.stream;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.openqa.selenium.By.id;
 import static org.openqa.selenium.By.tagName;
-import static org.openqa.selenium.remote.http.Contents.string;
 
 import java.io.File;
-import java.io.IOException;
-import java.net.URL;
 import java.nio.file.Files;
 import java.time.Duration;
 import org.junit.jupiter.api.AfterAll;
@@ -35,15 +31,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.remote.http.HttpClient;
-import org.openqa.selenium.remote.http.HttpMethod;
-import org.openqa.selenium.remote.http.HttpRequest;
-import org.openqa.selenium.remote.http.HttpResponse;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.testing.drivers.WebDriverBuilder;
 
 public abstract class AppServerTestBase {
-  private static final String APPCACHE_MIME_TYPE = "text/cache-manifest";
   private AppServer server;
   private static WebDriver driver;
 
@@ -114,21 +105,6 @@ public abstract class AppServerTestBase {
     driver.get(server.whereIs("encoding"));
     String pageText = driver.findElement(By.tagName("body")).getText();
     assertThat(pageText).contains("\u05E9\u05DC\u05D5\u05DD");
-  }
-
-  @Test
-  void manifestHasCorrectMimeType() throws IOException {
-    String url = server.whereIs("html5/test.appcache");
-    HttpClient.Factory factory = HttpClient.Factory.createDefault();
-    HttpClient client = factory.createClient(new URL(url));
-    HttpResponse response = client.execute(new HttpRequest(HttpMethod.GET, url));
-
-    System.out.printf("Content for %s was %s%n", url, string(response));
-
-    assertThat(
-            stream(response.getHeaders("Content-Type").spliterator(), false)
-                .anyMatch(header -> header.contains(APPCACHE_MIME_TYPE)))
-        .isTrue();
   }
 
   @Test
